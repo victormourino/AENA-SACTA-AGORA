@@ -1,0 +1,16 @@
+{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https://xhs59014.apps.dynatrace.com/",
+  "app": {
+    "name": "Configuración de Pistas",
+    "version": "0.0.9",
+    "description": "A starting project with routing, fetching data, and charting",
+    "icon": "ui/assets/app-airport-icon.svg",
+    "id": "my.aena.runway.mvp",
+    "scopes": [
+      { "name": "storage:logs:read", "comment": "default template" },
+      { "name": "storage:buckets:read", "comment": "default template" },
+      { "name": "settings:objects:read", "comment": "required by Strato geo map components" }
+    ]
+  }
+}

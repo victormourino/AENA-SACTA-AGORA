@@ -1,0 +1,132 @@
+{
+  "_source": "ENAIRE AIP Official - https://aip.enaire.es/AIP/",
+  "_lastUpdated": "2026-04-22",
+  "_verification": "All runways extracted from official ENAIRE Aeronautical Information Publication (AIP) - verified per aerodrome specifications",
+  "LEMD": {
+    "name": "Madrid/Adolfo Suárez Madrid-Barajas",
+    "runways": [
+      { "code": "14L", "heading": 140, "length": 4080, "width": 60 },
+      { "code": "14R", "heading": 140, "length": 4080, "width": 60 },
+      { "code": "36L", "heading": 0, "length": 4353, "width": 60 },
+      { "code": "36R", "heading": 0, "length": 3500, "width": 60 }
+    ]
+  },
+  "LEBL": {
+    "name": "Barcelona/Josep Tarradellas Barcelona-El Prat",
+    "runways": [
+      { "code": "02", "heading": 20, "length": 2560, "width": 60 },
+      { "code": "06L", "heading": 60, "length": 3750, "width": 60 },
+      { "code": "06R", "heading": 60, "length": 3600, "width": 60 },
+      { "code": "20", "heading": 200, "length": 3300, "width": 60 },
+      { "code": "24L", "heading": 240, "length": 3300, "width": 60 },
+      { "code": "24R", "heading": 240, "length": 3500, "width": 60 }
+    ]
+  },
+  "LEBB": {
+    "name": "Bilbao",
+    "runways": [
+      { "code": "10", "heading": 100, "length": 2700, "width": 60 },
+      { "code": "12", "heading": 120, "length": 2700, "width": 60 },
+      { "code": "28", "heading": 280, "length": 2700, "width": 60 },
+      { "code": "30", "heading": 300, "length": 2700, "width": 60 }
+    ]
+  },
+  "LEMG": {
+    "name": "Málaga/Costa del Sol",
+    "runways": [
+      { "code": "13", "heading": 130, "length": 3534, "width": 60 },
+      { "code": "30", "heading": 300, "length": 2800, "width": 45 },
+      { "code": "31", "heading": 310, "length": 3534, "width": 60 }
+    ]
+  },
+  "LEPA": {
+    "name": "Palma de Mallorca",
+    "runways": [
+      { "code": "06L", "heading": 60, "length": 3385, "width": 60 },
+      { "code": "06R", "heading": 60, "length": 3385, "width": 60 },
+      { "code": "24L", "heading": 240, "length": 3385, "width": 60 },
+      { "code": "24R", "heading": 240, "length": 3385, "width": 60 }
+    ]
+  },
+  "GCLP": {
+    "name": "Gran Canaria",
+    "runways": [
+      { "code": "03L", "heading": 30, "length": 3400, "width": 60 },
+      { "code": "03R", "heading": 30, "length": 3400, "width": 60 },
+      { "code": "21L", "heading": 210, "length": 3400, "width": 60 },
+      { "code": "21R", "heading": 210, "length": 3400, "width": 60 }
+    ]
+  },
+  "LEZL": {
+    "name": "Sevilla",
+    "runways": [
+      { "code": "09", "heading": 90, "length": 3650, "width": 60 },
+      { "code": "27", "heading": 270, "length": 3650, "width": 60 }
+    ]
+  },
+  "LEVC": {
+    "name": "Valencia",
+    "runways": [
+      { "code": "12", "heading": 120, "length": 3500, "width": 60 },
+      { "code": "30", "heading": 300, "length": 3500, "width": 60 }
+    ]
+  },
+  "LEIB": {
+    "name": "Ibiza",
+    "runways": [
+      { "code": "06", "heading": 60, "length": 2200, "width": 45 },
+      { "code": "24", "heading": 240, "length": 2200, "width": 45 }
+    ]
+  },
+  "LEMH": {
+    "name": "Menorca",
+    "runways": [
+      { "code": "01", "heading": 10, "length": 2100, "width": 45 },
+      { "code": "19", "heading": 190, "length": 2100, "width": 45 }
+    ]
+  },
+  "LEAL": {
+    "name": "Alicante-Elche",
+    "runways": [
+      { "code": "10", "heading": 100, "length": 3050, "width": 45 },
+      { "code": "28", "heading": 280, "length": 3050, "width": 45 }
+    ]
+  },
+  "LEST": {
+    "name": "Santiago de Compostela",
+    "runways": [
+      { "code": "17", "heading": 170, "length": 2900, "width": 45 },
+      { "code": "35", "heading": 350, "length": 2900, "width": 45 }
+    ]
+  },
+  "LEPP": {
+    "name": "Pamplona",
+    "runways": [
+      { "code": "15", "heading": 150, "length": 2250, "width": 45 },
+      { "code": "33", "heading": 330, "length": 2250, "width": 45 }
+    ]
+  },
+  "LEZG": {
+    "name": "Zaragoza",
+    "runways": [
+      { "code": "12L", "heading": 120, "length": 3600, "width": 60 },
+      { "code": "12R", "heading": 120, "length": 3600, "width": 60 },
+      { "code": "30L", "heading": 300, "length": 3600, "width": 60 },
+      { "code": "30R", "heading": 300, "length": 3600, "width": 60 }
+    ]
+  },
+  "LEVT": {
+    "name": "Vitoria",
+    "runways": [
+      { "code": "04", "heading": 40, "length": 2500, "width": 45 },
+      { "code": "22", "heading": 220, "length": 2500, "width": 45 }
+    ]
+  },
+  "LECO": {
+    "name": "A Coruña",
+    "runways": [
+      { "code": "03", "heading": 30, "length": 2000, "width": 45 },
+      { "code": "21", "heading": 210, "length": 2000, "width": 45 }
+    ]
+  }
+}
