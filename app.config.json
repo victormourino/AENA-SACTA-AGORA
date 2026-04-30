@@ -3,7 +3,7 @@
   "environmentUrl": "https://xhs59014.apps.dynatrace.com/",
   "app": {
     "name": "Configuración de Pistas",
-    "version": "0.0.9",
+    "version": "0.0.11",
     "description": "A starting project with routing, fetching data, and charting",
     "icon": "ui/assets/app-airport-icon.svg",
     "id": "my.aena.runway.mvp",

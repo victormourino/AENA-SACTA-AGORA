@@ -113,49 +113,43 @@ function makeAgoraMap(configurations: AgoraRunwayConfiguration[]): Map<string, A
   return agoraMap;
 }
 
-function classifyWindowOperationFlags(
-  hasFlightsInWindow: boolean,
-  hasArrivals: boolean,
-  hasDepartures: boolean,
-): OperationLabel {
-  if (!hasFlightsInWindow) {
+function toSecondPrecision(epochMs: number): number {
+  return Math.floor(epochMs / 1000) * 1000;
+}
+
+function getFlightsInWindow(
+  flights: FlightMovement[],
+  startEpochMs: number,
+  nextChangeEpochMs: number | null,
+): FlightMovement[] {
+  const startEpochMsSecond = toSecondPrecision(startEpochMs);
+  const nextChangeEpochMsSecond =
+    nextChangeEpochMs === null ? null : toSecondPrecision(nextChangeEpochMs);
+
+  return flights.filter((flight) => {
+    const flightEpochMsSecond = toSecondPrecision(flight.epochMs);
+
+    if (flightEpochMsSecond < startEpochMsSecond) {
+      return false;
+    }
+
+    if (nextChangeEpochMsSecond !== null && flightEpochMsSecond >= nextChangeEpochMsSecond) {
+      return false;
+    }
+
+    return true;
+  });
+}
+
+function classifyWindowOperation(windowFlights: FlightMovement[]): OperationLabel {
+  if (windowFlights.length === 0) {
     return "Sin vuelos posteriores";
   }
 
-  if (hasArrivals && hasDepartures) {
-    return "Llegadas y salidas";
-  }
-
-  if (hasArrivals) {
-    return "Llegadas";
-  }
-
-  return "Salidas";
-}
-
-function classifyFlightsWindow(
-  flights: FlightMovement[],
-  startEpochMs: number,
-  startIndex: number,
-  nextChangeEpochMs: number | null,
-): { operation: OperationLabel; nextStartIndex: number } {
-  let index = startIndex;
-  while (index < flights.length && flights[index].epochMs <= startEpochMs) {
-    index += 1;
-  }
-
-  let hasFlightsInWindow = false;
   let hasArrivals = false;
   let hasDepartures = false;
 
-  let probe = index;
-  while (probe < flights.length) {
-    const flight = flights[probe];
-    if (nextChangeEpochMs !== null && flight.epochMs >= nextChangeEpochMs) {
-      break;
-    }
-
-    hasFlightsInWindow = true;
+  for (const flight of windowFlights) {
     if (flight.messageType === "FIN") {
       hasArrivals = true;
     }
@@ -165,32 +159,8 @@ function classifyFlightsWindow(
     }
 
     if (hasArrivals && hasDepartures) {
-      return {
-        operation: "Llegadas y salidas",
-        nextStartIndex: index,
-      };
+      return "Llegadas y salidas";
     }
-
-    probe += 1;
-  }
-
-  return {
-    operation: classifyWindowOperationFlags(hasFlightsInWindow, hasArrivals, hasDepartures),
-    nextStartIndex: index,
-  };
-}
-
-function classifyAgoraWindowStateFlags(
-  hasConfigurationsInWindow: boolean,
-  hasArrivals: boolean,
-  hasDepartures: boolean,
-): AgoraStateLabel {
-  if (!hasConfigurationsInWindow) {
-    return "Sin datos en AGORA";
-  }
-
-  if (hasArrivals && hasDepartures) {
-    return "Llegadas y salidas";
   }
 
   if (hasArrivals) {
@@ -200,29 +170,60 @@ function classifyAgoraWindowStateFlags(
   return "Salidas";
 }
 
-function classifyAgoraWindow(
+function getAgoraConfigurationsInWindow(
   configurations: AgoraRunwayConfiguration[],
   startEpochMs: number,
   nextChangeEpochMs: number | null,
-  startIndex: number,
-): { agoraState: AgoraStateLabel; nextStartIndex: number } {
-  let index = startIndex;
-  while (index < configurations.length && configurations[index].epochMs <= startEpochMs) {
-    index += 1;
+): AgoraRunwayConfiguration[] {
+  const startEpochMsSecond = toSecondPrecision(startEpochMs);
+  const nextChangeEpochMsSecond =
+    nextChangeEpochMs === null ? null : toSecondPrecision(nextChangeEpochMs);
+
+  return configurations.filter((configuration) => {
+    const configurationEpochMsSecond = toSecondPrecision(configuration.epochMs);
+
+    if (configurationEpochMsSecond < startEpochMsSecond) {
+      return false;
+    }
+
+    if (
+      nextChangeEpochMsSecond !== null &&
+      configurationEpochMsSecond >= nextChangeEpochMsSecond
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+}
+
+function getCarryForwardAgoraConfiguration(
+  configurations: AgoraRunwayConfiguration[],
+  startEpochMs: number,
+): AgoraRunwayConfiguration | null {
+  const startEpochMsSecond = toSecondPrecision(startEpochMs);
+  let last: AgoraRunwayConfiguration | null = null;
+
+  for (const config of configurations) {
+    if (toSecondPrecision(config.epochMs) < startEpochMsSecond) {
+      last = config;
+    } else {
+      break;
+    }
   }
 
-  let hasConfigurationsInWindow = false;
+  return last;
+}
+
+function classifyAgoraWindowState(windowConfigurations: AgoraRunwayConfiguration[]): AgoraStateLabel {
+  if (windowConfigurations.length === 0) {
+    return "Sin datos en AGORA";
+  }
+
   let hasArrivals = false;
   let hasDepartures = false;
 
-  let probe = index;
-  while (probe < configurations.length) {
-    const configuration = configurations[probe];
-    if (nextChangeEpochMs !== null && configuration.epochMs >= nextChangeEpochMs) {
-      break;
-    }
-
-    hasConfigurationsInWindow = true;
+  for (const configuration of windowConfigurations) {
     if (configuration.configuration === "Llegadas") {
       hasArrivals = true;
     }
@@ -232,19 +233,15 @@ function classifyAgoraWindow(
     }
 
     if (hasArrivals && hasDepartures) {
-      return {
-        agoraState: "Llegadas y salidas",
-        nextStartIndex: index,
-      };
+      return "Llegadas y salidas";
     }
-
-    probe += 1;
   }
 
-  return {
-    agoraState: classifyAgoraWindowStateFlags(hasConfigurationsInWindow, hasArrivals, hasDepartures),
-    nextStartIndex: index,
-  };
+  if (hasArrivals) {
+    return "Llegadas";
+  }
+
+  return "Salidas";
 }
 
 function getCoincidenceLabel(
@@ -409,8 +406,6 @@ export function correlateRunwayChanges(
   for (const [key, bucket] of validChangesByKey.entries()) {
     const matchingFlights = flightMap.get(key);
     const matchingAgoraConfigurations = agoraMap.get(key) ?? [];
-    let flightsStartIndex = 0;
-    let agoraStartIndex = 0;
 
     for (let index = 0; index < bucket.length; index++) {
       const startEpochMs = bucket[index].epochMs;
@@ -419,27 +414,25 @@ export function correlateRunwayChanges(
       if (!matchingFlights || matchingFlights.length === 0) {
         operationByIndex.set(bucket[index].originalIndex, "Sin vuelos en OACI/Pista");
       } else {
-        const { operation, nextStartIndex } = classifyFlightsWindow(
-          matchingFlights,
-          startEpochMs,
-          flightsStartIndex,
-          nextChangeEpochMs,
-        );
-        flightsStartIndex = nextStartIndex;
-        operationByIndex.set(bucket[index].originalIndex, operation);
+        const windowFlights = getFlightsInWindow(matchingFlights, startEpochMs, nextChangeEpochMs);
+        operationByIndex.set(bucket[index].originalIndex, classifyWindowOperation(windowFlights));
       }
 
-      const { agoraState, nextStartIndex } = classifyAgoraWindow(
+      const windowAgoraConfigurations = getAgoraConfigurationsInWindow(
         matchingAgoraConfigurations,
         startEpochMs,
         nextChangeEpochMs,
-        agoraStartIndex,
       );
-      agoraStartIndex = nextStartIndex;
-      agoraStateByIndex.set(
-        bucket[index].originalIndex,
-        agoraState,
-      );
+
+      let agoraState: AgoraStateLabel;
+      if (windowAgoraConfigurations.length > 0) {
+        agoraState = classifyAgoraWindowState(windowAgoraConfigurations);
+      } else {
+        const carryForward = getCarryForwardAgoraConfiguration(matchingAgoraConfigurations, startEpochMs);
+        agoraState = classifyAgoraWindowState(carryForward ? [carryForward] : []);
+      }
+
+      agoraStateByIndex.set(bucket[index].originalIndex, agoraState);
     }
   }
 
